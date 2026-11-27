@@ -1,0 +1,120 @@
+@import "theme.css";
+
+* {
+	font-family: "JetBrainsMono Nerd Font";
+	font-size: 14px;
+}
+
+window#waybar {
+	background-color: @crust;
+	border-radius: 15px;
+	transition-property: background-color;
+	transition-duration: 0.5s;
+	border-top: 2px solid @blue;
+}
+
+button:hover {
+	background: inherit;
+	border-left: 2px solid @blue;
+	border-right: 2px solid @blue;
+	border-radius: 0px;
+}
+
+#workspaces button {
+	padding: 0 5px;
+	color: @mauve;
+}
+
+#workspaces button.urgent {
+	background-color: #eb4d4b;
+}
+
+#clock,
+#battery,
+#network,
+#backlight,
+#pulseaudio,
+#custom-notification,
+#custom-media {
+	padding: 0 10px;
+}
+
+#pulseaudio {
+	color: @flamingo;
+}
+
+#backlight {
+	color: @maroon;
+}
+
+#network {
+	color: @yellow;
+}
+
+#battery {
+	color: @sapphire;
+}
+
+#clock {
+	color: @pink;
+}
+
+#custom-notification {
+	color: @peach;
+}
+
+#custom-media {
+	color: @green;
+}
+
+#window {
+	color: @text;
+	padding: 0 10px;
+}
+
+.modules-right,
+.modules-left,
+.modules-center {
+	background-color: @crust;
+	border-top: 2px solid @blue;
+}
+
+.modules-right {
+	padding: 0 10px;
+	border-radius: 0px 15px 0px 0px;
+	border-right: 2px solid @blue;
+}
+
+.modules-left {
+	padding: 0 20px;
+	border-left: 2px solid @blue;
+	border-radius: 15px 0px 0px 0px;
+}
+
+.modules-center {
+	padding: 0 10px;
+	border-left: none;
+	border-right: none;
+}
+#battery.charging,
+#battery.plugged {
+	color: @green;
+}
+
+@keyframes blink {
+	to {
+		background-color: @red;
+	}
+}
+
+#battery.critical:not(.charging) {
+	animation-name: blink;
+	animation-duration: 0.5s;
+	animation-timing-function: steps(12);
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+#pulseaudio.muted {
+	color: @red;
+}

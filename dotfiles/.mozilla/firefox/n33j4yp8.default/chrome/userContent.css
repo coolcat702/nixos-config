@@ -1,0 +1,52 @@
+:root {
+	--ctp-base: #1e1e2e;
+	--ctp-mantle: #181825;
+	--ctp-crust: #11111b;
+	--ctp-text: #cdd6f4;
+	--ctp-subtext0: #a6adc8;
+	--ctp-overlay0: #6c7086;
+	--ctp-surface0: #313244;
+	--ctp-surface1: #45475a;
+	--ctp-blue: #89b4fa;
+	--ctp-mauve: #cba6f7;
+}
+
+@-moz-document domain("startpage.com") {
+	body,
+	footer,
+	.header-search-form,
+	.layout-web,
+	.w-gl__result-container {
+		background-color: var(--ctp-crust) !important;
+	}
+	.w-gl__result-title,
+	a {
+		color: var(--ctp-mauve) !important;
+	}
+	.w-gl__description {
+		color: var(--ctp-text) !important;
+	}
+	.widget-container,
+	/* .dictionary-container, */
+	.wiki-qi-container-see-more,
+	.dictionary {
+		background-color: var(--ctp-mantle) !important;
+		border: 2px solid var(--ctp-blue) !important;
+		border-radius: 10px !important;
+	}
+	.synonym {
+		background-color: var(--ctp-base) !important;
+	}
+	button,
+	.button,
+	.wgl-title,
+	.feedback-widget,
+	.anonymous-view-link-text {
+		color: var(--ctp-mauve) !important;
+	}
+	.see-more {
+		border: none !important;
+		border-radius: 0px !important;
+		border-top: 2px solid var(--ctp-blue) !important;
+	}
+}

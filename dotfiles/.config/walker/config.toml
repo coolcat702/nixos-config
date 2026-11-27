@@ -1,0 +1,39 @@
+theme = "custom"
+
+[keybinds]
+quick_activate = []
+
+[providers]
+default = [
+  "desktopapplications",
+  "runner",
+  "files",
+  "menus",
+  "websearch",
+]
+empty = ["desktopapplications"]
+
+[modules]
+[modules.applications]
+name = "apps"
+priority = 10
+
+[[providers.prefixes]]
+prefix = ";"
+provider = "providerlist"
+
+[[providers.prefixes]]
+prefix = ">"
+provider = "runner"
+
+[[providers.prefixes]]
+prefix = "/"
+provider = "files"
+
+[[providers.prefixes]]
+prefix = "="
+provider = "menus:kalker"
+
+[[providers.prefixes]]
+prefix = "?"
+provider = "websearch"

@@ -1,0 +1,166 @@
+@define-color window_bg_color       #181825;
+@define-color accent_bg_color       #45475a;
+@define-color theme_fg_color        #cdd6f4;
+@define-color input_bg_color        #1e1e2e;
+@define-color border_color          #89b4fa;
+@define-color error_bg_color        #C34043;
+@define-color error_fg_color        #DCD7BA;
+
+* {
+	all: unset;
+}
+
+/* Main window */
+.box-wrapper {
+	background: @window_bg_color;
+	border: 2px solid @border_color;
+	border-radius: 15px;
+	font-family: "JetBrainsMono Nerd Font";
+	padding: 10px;
+	box-shadow:
+		0 4px 8px rgba(0, 0, 0, 0.2),
+		0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Box and content */
+.box {
+	background: @window_bg_color;
+	border-radius: 15px;
+	margin: 0;
+}
+
+/* Search input container */
+.search-container {
+	border-radius: 15px;
+	margin: 5px;
+}
+
+/* Input field */
+.input {
+	caret-color: @theme_fg_color;
+	background: @input_bg_color;
+	color: @theme_fg_color;
+	border-radius: 15px;
+	font-family: "JetBrainsMono Nerd Font";
+	padding: 5px 10px;
+	border: none;
+	margin: 0;
+}
+
+.input:focus,
+.input:active {
+	border: none;
+	box-shadow: none;
+}
+
+.input placeholder {
+	opacity: 0.6;
+	color: mix(@theme_fg_color, @input_bg_color, 0.3);
+}
+
+.input selection {
+	background: mix(@accent_bg_color, @window_bg_color, 0.5);
+	color: @theme_fg_color;
+}
+
+/* Scroll container (hide scrollbar like wofi) */
+scrollbar {
+	opacity: 0;
+}
+
+/* List and items */
+.list {
+	color: @theme_fg_color;
+	margin: 0;
+	border: none;
+}
+
+.item-box {
+	border-radius: 7px;
+	padding: 5px 10px;
+	margin: 5px;
+	background: @input_bg_color;
+	border: none;
+}
+
+child:hover .item-box,
+.item-box:hover {
+	background: alpha(@accent_bg_color, 0.3);
+}
+
+child:selected .item-box,
+row:selected .item-box {
+	background: @accent_bg_color;
+	border-radius: 7px;
+}
+
+.item-text {
+	color: @theme_fg_color;
+	font-size: 14px;
+}
+
+.item-text:selected {
+	font-weight: bold;
+}
+
+.item-subtext {
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+/* Quick activation labels */
+.item-quick-activation {
+	border-radius: 5px;
+	padding: 4px 6px;
+	margin-left: 5px;
+	background: alpha(@accent_bg_color, 0.25);
+	color: @theme_fg_color;
+}
+
+/* Placeholders and hints */
+.placeholder,
+.elephant-hint {
+	color: mix(@theme_fg_color, @window_bg_color, 0.4);
+	font-style: italic;
+}
+
+/* Preview pane */
+.preview {
+	border: 1px solid @border_color;
+	border-radius: 15px;
+	padding: 10px;
+	background: @input_bg_color;
+	color: @theme_fg_color;
+}
+
+/* Error box */
+.error {
+	padding: 10px;
+	border-radius: 10px;
+	background: @error_bg_color;
+	color: @error_fg_color;
+}
+
+/* Keybinds section */
+.keybinds {
+	border-top: 1px solid mix(@border_color, @window_bg_color, 0.3);
+	padding-top: 10px;
+	margin-top: 5px;
+	font-size: 12px;
+	color: @theme_fg_color;
+}
+
+.keybind-label {
+	border-radius: 5px;
+	border: 1px solid @theme_fg_color;
+	padding: 2px 4px;
+	margin-right: 5px;
+}
+
+.normal-icons {
+	-gtk-icon-size: 16px;
+}
+
+.large-icons {
+	-gtk-icon-size: 32px;
+}

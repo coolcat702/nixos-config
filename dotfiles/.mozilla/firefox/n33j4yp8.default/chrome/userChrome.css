@@ -1,0 +1,675 @@
+/* ============================================================
+   userChrome.css
+   Catppuccin Mocha compact navigation + fill-width tabs
+   ============================================================ */
+
+/*
+  Required once in Firefox:
+  about:config →
+  toolkit.legacyUserProfileCustomizations.stylesheets = true
+
+  Restart Firefox after saving this file.
+*/
+
+/* ============================================================
+   Theme variables
+   ============================================================ */
+
+:root {
+	font-family: "JetBrains Mono Nerd Font", monospace !important;
+
+	/* Catppuccin Mocha */
+	--ctp-base: #1e1e2e;
+	--ctp-mantle: #181825;
+	--ctp-crust: #11111b;
+	--ctp-text: #cdd6f4;
+	--ctp-subtext0: #a6adc8;
+	--ctp-surface0: #313244;
+	--ctp-surface1: #45475a;
+	--ctp-blue: #89b4fa;
+
+	--tab-row-height: 40px;
+	--edge-gap: 4px;
+	--between-gap: 4px;
+
+	--compact-nav-width: 40px;
+	--expanded-nav-preferred-width: 100%;
+
+	--tab-bg: var(--ctp-base);
+	--tab-fg: var(--ctp-text);
+	--tab-border-inactive: var(--ctp-surface0);
+	--tab-border-selected: var(--ctp-blue);
+
+	--navbar-bg: var(--ctp-mantle);
+	--urlbar-bg: var(--ctp-crust);
+	--urlbar-fg: var(--ctp-text);
+}
+
+/* ============================================================
+   Main toolbar layout
+   ============================================================ */
+
+#navigator-toolbox {
+	display: flex !important;
+	flex-flow: row wrap !important;
+	align-items: center !important;
+
+	position: relative !important;
+	overflow: visible !important;
+
+	padding: 0 var(--edge-gap) !important;
+	box-sizing: border-box !important;
+
+	background-color: var(--navbar-bg) !important;
+	border-bottom: 0 !important;
+	box-shadow: none !important;
+}
+
+#titlebar {
+	position: absolute !important;
+	inset: 0 auto auto 0 !important;
+
+	width: 0 !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+
+	height: 0 !important;
+	min-height: 0 !important;
+	max-height: 0 !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	overflow: hidden !important;
+	pointer-events: none !important;
+}
+
+.titlebar-spacer {
+	display: none !important;
+}
+
+/* ============================================================
+   Compact navigation bar
+   ============================================================ */
+
+#nav-bar {
+	order: -1 !important;
+	display: flex !important;
+
+	flex: 0 0 var(--compact-nav-width) !important;
+	width: var(--compact-nav-width) !important;
+	min-width: 0 !important;
+	max-width: var(--compact-nav-width) !important;
+
+	height: var(--tab-row-height) !important;
+	min-height: var(--tab-row-height) !important;
+	max-height: var(--tab-row-height) !important;
+
+	margin: var(--edge-gap) var(--between-gap) var(--edge-gap) 0 !important;
+	padding: 0 !important;
+
+	position: relative !important;
+	inset: auto !important;
+	overflow: hidden !important;
+	z-index: 20 !important;
+
+	box-sizing: border-box !important;
+
+	background-color: var(--tab-bg) !important;
+	color: var(--ctp-text) !important;
+
+	border: 2px solid var(--tab-border-inactive) !important;
+	border-radius: 10px !important;
+
+	transition:
+		flex-basis 0.25s ease,
+		width 0.25s ease,
+		max-width 0.25s ease,
+		border-color 0.2s ease,
+		background-color 0.2s ease,
+		box-shadow 0.25s ease !important;
+}
+
+#nav-bar:hover,
+#nav-bar:focus-within {
+	flex: 0 1 var(--expanded-nav-preferred-width) !important;
+
+	width: var(--expanded-nav-preferred-width) !important;
+	min-width: 0 !important;
+	max-width: calc(100vw - 180px) !important;
+
+	background-color: var(--urlbar-bg) !important;
+	border-color: var(--ctp-blue) !important;
+	box-shadow: 0 5px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+#nav-bar-customization-target {
+	display: flex !important;
+	flex: 1 1 auto !important;
+
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	overflow: hidden !important;
+}
+
+/* ============================================================
+   Tabs toolbar row
+   ============================================================ */
+
+#TabsToolbar {
+	order: 2 !important;
+	display: flex !important;
+
+	flex: 1 1 0 !important;
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: none !important;
+
+	height: var(--tab-row-height) !important;
+	min-height: var(--tab-row-height) !important;
+	max-height: var(--tab-row-height) !important;
+
+	margin: var(--edge-gap) 0 !important;
+	padding: 0 !important;
+
+	position: relative !important;
+	z-index: 5 !important;
+
+	background-color: var(--navbar-bg) !important;
+	color: var(--ctp-text) !important;
+
+	transition:
+		transform 0.25s ease,
+		opacity 0.25s ease,
+		max-height 0.25s ease,
+		min-height 0.25s ease,
+		flex 0.25s ease,
+		width 0.25s ease !important;
+}
+
+/*
+  When the nav bar expands, collapse the tab strip so that the
+  navigation controls can use the row's available width.
+*/
+#navigator-toolbox:has(#nav-bar:hover) #TabsToolbar,
+#navigator-toolbox:has(#nav-bar:focus-within) #TabsToolbar {
+	flex: 0 0 0 !important;
+
+	width: 0 !important;
+	min-width: 0 !important;
+	max-width: 0 !important;
+
+	margin: 0 !important;
+	overflow: hidden !important;
+
+	opacity: 0 !important;
+	visibility: collapse !important;
+}
+
+/*
+  Let Firefox's tab infrastructure occupy all remaining available
+  strip width. Individual tabs are allowed to grow naturally.
+*/
+#TabsToolbar-customization-target,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox,
+#tabbrowser-arrowscrollbox-periphery {
+	min-width: 0 !important;
+	max-width: none !important;
+}
+
+#TabsToolbar-customization-target,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox {
+	display: flex !important;
+	flex: 1 1 auto !important;
+
+	width: 100% !important;
+	min-width: 0 !important;
+}
+
+/* ============================================================
+   Tabs — fill available space
+   ============================================================ */
+
+#tabbrowser-tabs {
+	--tab-min-width: 76px !important;
+	--tab-max-width: none !important;
+
+	--tab-pinned-min-width: 40px !important;
+	--tab-pinned-max-width: 40px !important;
+}
+
+/*
+  Firefox continues to own tab opening/closing animation. This only
+  lets stable open tabs expand to fill unused strip space.
+*/
+#tabbrowser-tabs .tabbrowser-tab[fadein]:not([closing]) {
+	flex-grow: 1 !important;
+}
+
+/* ============================================================
+   Tab appearance
+   ============================================================ */
+
+#tabbrowser-tabs .tab-background {
+	min-height: 0 !important;
+
+	background-color: var(--tab-bg) !important;
+	background-image: none !important;
+	color: var(--tab-fg) !important;
+
+	border: none !important;
+	border-radius: 10px !important;
+
+	box-shadow: inset 0 0 0 2px var(--tab-border-inactive) !important;
+
+	transition:
+		background-color 0.2s ease,
+		box-shadow 0.2s ease !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected] .tab-background,
+#tabbrowser-tabs .tabbrowser-tab[multiselected] .tab-background {
+	background-color: var(--tab-bg) !important;
+	box-shadow: inset 0 0 0 2px var(--tab-border-selected) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab:not([selected]):hover .tab-background {
+	background-color: var(--ctp-surface0) !important;
+	box-shadow: inset 0 0 0 2px var(--tab-border-inactive) !important;
+}
+
+#tabbrowser-tabs .tab-label,
+#tabbrowser-tabs .tab-text {
+	color: var(--tab-fg) !important;
+}
+
+#tabbrowser-tabs .tab-close-button {
+	display: none !important;
+}
+
+/* Hide extra controls that Firefox may put into the tab row. */
+#TabsToolbar .toolbarbutton-1,
+.titlebar-buttonbox-container {
+	display: none !important;
+}
+
+/* ============================================================
+   Bookmarks toolbar
+   ============================================================ */
+
+#PersonalToolbar {
+	order: 10 !important;
+	flex: 0 0 100% !important;
+
+	width: 100% !important;
+	min-width: 100% !important;
+
+	position: relative !important;
+	z-index: 10 !important;
+
+	background-color: var(--ctp-surface0) !important;
+	color: var(--ctp-text) !important;
+}
+
+/* ============================================================
+   Hidden navigation controls
+   ============================================================ */
+
+#back-button,
+#forward-button,
+#reload-button,
+#vertical-tabs-button,
+#sidebar-button,
+#sidebar-header {
+	display: none !important;
+}
+
+/* ============================================================
+   Search widget
+   Add “Search” through Firefox Customize Toolbar.
+   ============================================================ */
+
+#search-container {
+	order: -100 !important;
+
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+
+	flex: 0 0 36px !important;
+	width: 36px !important;
+	min-width: 36px !important;
+	max-width: 36px !important;
+
+	height: 36px !important;
+	min-height: 36px !important;
+	max-height: 36px !important;
+
+	margin: 0 2px !important;
+
+	overflow: hidden !important;
+}
+
+/* Hide the input while the compact nav bar is collapsed. */
+#search-container .searchbar-textbox {
+	display: none !important;
+}
+
+/* Show a full search input after hovering/focusing the nav bar. */
+#nav-bar:hover #search-container .searchbar-textbox,
+#nav-bar:focus-within #search-container .searchbar-textbox {
+	display: flex !important;
+
+	width: 160px !important;
+	min-width: 0 !important;
+	max-width: 160px !important;
+
+	margin-inline-start: 4px !important;
+	padding: 0 8px !important;
+
+	color: var(--urlbar-fg) !important;
+	background-color: var(--urlbar-bg) !important;
+
+	border: 2px solid var(--ctp-surface1) !important;
+	border-radius: 8px !important;
+}
+
+/* Give the search field the same focus treatment as the URL bar. */
+#search-container .searchbar-textbox[focused],
+#search-container .searchbar-textbox:focus-within {
+	border-color: var(--ctp-blue) !important;
+	box-shadow: 0 0 0 1px var(--ctp-blue) !important;
+}
+
+#search-container .searchbar-search-button {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+
+	flex: 0 0 36px !important;
+	width: 36px !important;
+	min-width: 36px !important;
+	max-width: 36px !important;
+
+	height: 36px !important;
+	min-height: 36px !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+
+	color: var(--ctp-text) !important;
+	background-color: transparent !important;
+
+	border-radius: 8px !important;
+}
+
+#search-container .searchbar-search-button:hover {
+	background-color: var(--ctp-surface0) !important;
+}
+
+/* ============================================================
+   URL bar
+   ============================================================ */
+
+#urlbar-container {
+	display: none !important;
+}
+
+/*
+  The URL bar becomes visible only while the compact navigation
+  container is hovered or contains the focused control.
+*/
+#nav-bar:hover #urlbar-container,
+#nav-bar:focus-within #urlbar-container {
+	display: flex !important;
+	flex: 1 1 0 !important;
+
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: none !important;
+
+	height: 36px !important;
+	min-height: 36px !important;
+
+	margin-inline: 4px !important;
+	padding: 0 !important;
+
+	overflow: hidden !important;
+}
+
+#urlbar {
+	width: 100% !important;
+	min-width: 0 !important;
+
+	color: var(--urlbar-fg) !important;
+	background-color: var(--urlbar-bg) !important;
+
+	border: 2px solid var(--ctp-surface1) !important;
+	border-radius: 8px !important;
+}
+
+#urlbar[focused] {
+	border-color: var(--ctp-blue) !important;
+	box-shadow: 0 0 0 1px var(--ctp-blue) !important;
+}
+
+/* ============================================================
+   Other navigation widgets
+   ============================================================ */
+
+/*
+  Hide arbitrary toolbar buttons/items while compact. Keep only the
+  dedicated Search and URL Bar containers visible when expanded.
+*/
+#nav-bar-customization-target > toolbarbutton,
+#nav-bar-customization-target
+	> toolbaritem:not(#search-container):not(#urlbar-container) {
+	display: none !important;
+}
+
+#nav-bar:hover #nav-bar-customization-target > toolbarbutton,
+#nav-bar:focus-within #nav-bar-customization-target > toolbarbutton,
+#nav-bar:hover
+	#nav-bar-customization-target
+	> toolbaritem:not(#search-container):not(#urlbar-container),
+#nav-bar:focus-within
+	#nav-bar-customization-target
+	> toolbaritem:not(#search-container):not(#urlbar-container) {
+	display: flex !important;
+}
+
+/* ============================================================
+   Autocomplete popups
+   Shared shell for URL-bar and search-box suggestion popups.
+   ============================================================ */
+
+/*
+  URL bar and dedicated Search widget use different popup IDs.
+  Keeping both here gives them one consistent Catppuccin shell.
+*/
+#urlbar-results,
+#PopupAutoComplete,
+#PopupAutoCompleteRichResult,
+#PopupSearchAutoComplete,
+#urlbarView-results {
+	appearance: none !important;
+
+	background: var(--ctp-base) !important;
+	color: var(--ctp-text) !important;
+
+	border: 1px solid var(--ctp-blue) !important;
+	border-radius: 15px !important;
+
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+	padding: 4px !important;
+}
+
+/*
+  The legacy/dedicated Search widget has an autocomplete rich list
+  inside its own popup. Explicitly color it to prevent the default
+  light panel from appearing behind styled result rows.
+*/
+#PopupSearchAutoComplete .autocomplete-richlistbox {
+	appearance: none !important;
+
+	background: var(--ctp-base) !important;
+	color: var(--ctp-text) !important;
+
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+/* Shared result-row appearance. */
+.urlbarView-row,
+.autocomplete-richlistitem,
+#PopupSearchAutoComplete .autocomplete-richlistitem {
+	appearance: none !important;
+
+	background: var(--ctp-surface0) !important;
+	color: var(--ctp-text) !important;
+
+	border: 2px solid transparent !important;
+	border-radius: 8px !important;
+
+	margin: 2px 4px !important;
+	padding: 6px 10px !important;
+}
+
+/* URL-bar and search-box hover/keyboard selection state. */
+.urlbarView-row:hover,
+.urlbarView-row[selected],
+.autocomplete-richlistitem:hover,
+.autocomplete-richlistitem[selected],
+.autocomplete-richlistitem[selected="true"],
+#PopupSearchAutoComplete .autocomplete-richlistitem[selected="true"] {
+	background: var(--ctp-surface0) !important;
+	color: var(--ctp-text) !important;
+
+	border-color: var(--ctp-blue) !important;
+}
+
+/* Secondary URL/action text in URL-bar and search suggestions. */
+.urlbarView-url,
+.ac-url,
+.ac-url-text,
+.ac-action {
+	color: var(--ctp-subtext0) !important;
+	font-size: 0.9em !important;
+}
+
+/* Primary title/search text. */
+.urlbarView-title,
+.ac-title,
+.ac-title-text,
+.searchbar-engine-name {
+	color: var(--ctp-text) !important;
+}
+
+/* URL bar special labels and action text. */
+.urlbarView-dynamic-separator,
+.urlbarView-action-text {
+	color: var(--ctp-blue) !important;
+	font-weight: 600 !important;
+}
+
+/* ============================================================
+   Search-engine one-off buttons
+   ============================================================ */
+
+/*
+  These are the engine shortcuts shown near the bottom of Firefox's
+  toolbar-search suggestion popup.
+*/
+#PopupSearchAutoComplete .search-one-offs,
+#PopupSearchAutoComplete .search-panel-one-offs {
+	background: transparent !important;
+	border-top: 1px solid var(--ctp-surface1) !important;
+}
+
+#PopupSearchAutoComplete .searchbar-engine-one-off-item {
+	appearance: none !important;
+
+	background: transparent !important;
+	color: var(--ctp-text) !important;
+
+	border-radius: 8px !important;
+}
+
+#PopupSearchAutoComplete .searchbar-engine-one-off-item:hover,
+#PopupSearchAutoComplete .searchbar-engine-one-off-item[selected],
+#PopupSearchAutoComplete .searchbar-engine-one-off-item[selected="true"] {
+	background: var(--ctp-surface0) !important;
+	outline: 2px solid var(--ctp-blue) !important;
+	outline-offset: -2px !important;
+}
+
+/* ============================================================
+   Notifications, menus, and panels
+   ============================================================ */
+
+#notifications-toolbar {
+	position: fixed !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	left: 0 !important;
+	z-index: 999 !important;
+
+	background: var(--ctp-surface0) !important;
+	color: var(--ctp-text) !important;
+
+	border-top: 2px solid var(--ctp-blue) !important;
+}
+
+menupopup,
+panel {
+	--panel-background: var(--ctp-surface0);
+	--panel-color: var(--ctp-text);
+	--panel-border-radius: 15px !important;
+
+	border: 1px solid var(--ctp-blue) !important;
+}
+
+/* ============================================================
+   Unified Extensions: five-column grid
+   ============================================================ */
+
+#unified-extensions-view {
+	width: fit-content !important;
+
+	background: var(--ctp-surface0) !important;
+	color: var(--ctp-text) !important;
+}
+
+#unified-extensions-panel .panel-subview-body > *,
+#unified-extensions-panel #unified-extensions-area,
+#unified-extensions-panel #overflowed-extensions-list {
+	display: grid !important;
+	grid-template-columns: repeat(5, 1fr) !important;
+	justify-items: center !important;
+	gap: 0 !important;
+}
+
+#unified-extensions-panel .unified-extensions-item {
+	margin: 0 !important;
+
+	background: var(--ctp-surface1) !important;
+	color: var(--ctp-text) !important;
+
+	border: 1px solid var(--ctp-blue) !important;
+	border-radius: 10px !important;
+}
+
+#unified-extensions-panel .unified-extensions-item:hover {
+	background: var(--ctp-surface0) !important;
+}
+
+#unified-extensions-panel .subviewbutton {
+	margin: 0 !important;
+}
