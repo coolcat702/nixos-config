@@ -27,7 +27,10 @@ stdenvNoCC.mkDerivation {
     cp $src $out/share/atlauncher/ATLauncher.jar
 
     makeWrapper ${jre}/bin/java $out/bin/atlauncher \
-      --add-flags "-jar $out/share/atlauncher/ATLauncher.jar"
+      --run "mkdir -p \$HOME/.local/share/ATLauncher" \
+      --run "cp $out/share/atlauncher/ATLauncher.jar \$HOME/.local/share/ATLauncher/ATLauncher.jar" \
+      --run "cd \$HOME/.local/share/ATLauncher" \
+      --add-flags "-jar \$HOME/.local/share/ATLauncher/ATLauncher.jar"
 
     runHook postInstall
   '';
