@@ -9,7 +9,6 @@ let
   # This repo must live here for the dotfile links to resolve.
   dotfiles = "${config.home.homeDirectory}/nixos-config/dotfiles";
 
-  # Each path is linked only if it exists under ./dotfiles (and is `git add`ed).
   # The links point at the working copy, so edits apply without a rebuild.
   managed = [
     ".zshrc"
@@ -22,26 +21,65 @@ let
     ".config/elephant"
     ".mozilla/firefox/n33j4yp8.default/chrome"
   ];
-  present = lib.filter (p: builtins.pathExists (./dotfiles + "/${p}")) managed;
+
+  present = lib.filter
+    (p: builtins.pathExists (./dotfiles + "/${p}"))
+    managed;
+
 in
 {
   home.stateVersion = "26.11";
 
+  # dotfiles
   home.file = lib.genAttrs present (p: {
     source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${p}";
   });
 
+  # XDG dirs
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
   };
 
+  # default dev env
+  home.sessionVariables = {
+    CC = "${pkgs.llvmPackages_22.clang}/bin/clang";
+    CXX = "${pkgs.llvmPackages_22.clang}/bin/clang++";
+    AR = "${pkgs.llvmPackages_22.llvm}/bin/llvm-ar";
+    RANLIB = "${pkgs.llvmPackages_22.llvm}/bin/llvm-ranlib";
+
+    # Suppress harmless Clang warnings from Nix compiler wrapper flags
+    NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument";
+
+    LLVM_SYS_221_PREFIX = "${pkgs.llvmPackages_22.llvm.dev}";
+
+    LIBRARY_PATH = lib.makeLibraryPath [
+      pkgs.libffi
+      pkgs.zlib
+      pkgs.libxml2
+      pkgs.stdenv.cc.cc.lib
+    ];
+
+    LD_LIBRARY_PATH = lib.makeLibraryPath [
+      pkgs.libffi
+      pkgs.zlib
+      pkgs.libxml2
+    ];
+
+    CPATH = lib.makeIncludePath [
+      pkgs.libffi.dev
+      pkgs.zlib.dev
+      pkgs.libxml2.dev
+    ];
+  };
+
   home.packages = with pkgs; [
-    # desktop stuff
+
+    # desktop
     bibata-cursors
     brightnessctl
     elephant
-    (callPackage ./pkgs/lizzy/package.nix { }) # Waybar media module
+    (callPackage ./pkgs/lizzy/package.nix { })
     libnotify
     playerctl
     grim
@@ -51,7 +89,7 @@ in
     networkmanagerapplet
     nwg-look
     pavucontrol
-    pipewire.jack # run JACK apps with `pw-jack <program>`
+    pipewire.jack
     slurp
     swaybg
     swaynotificationcenter
@@ -60,7 +98,7 @@ in
     wl-clip-persist
     wl-clipboard
 
-    # shell stuff
+    # shell utils
     acpi
     bat
     btop
@@ -78,7 +116,7 @@ in
     lolcat
     kalker
     pastel
-    pay-respects # replace thefuck
+    pay-respects
     qrencode
     ripgrep
     tldr
@@ -86,7 +124,7 @@ in
     unzip
     zip
 
-    # hardware/network stuff
+    # hardware / networking
     dmidecode
     dnslookup
     dnsmasq
@@ -95,7 +133,7 @@ in
     netcat-openbsd
     nmap
     nvtopPackages.full
-    pulseaudio # for pactl; PipeWire is still the sound server
+    pulseaudio
     ser2net
     sshfs
     traceroute
@@ -103,15 +141,26 @@ in
     vulkan-tools
     bridge-utils
 
-    # dev stuff
+    # editors
     neovim
     tree-sitter
     stylua
-    prettier # used by conform.nvim
+    prettier
     ccls
     astyle
-    gcc
+
+    # c / cxx
+    llvmPackages_22.clang
+    llvmPackages_22.lld
+    llvmPackages_22.llvm
+    llvmPackages_22.llvm.dev
+
+    gcc.cc.lib
+
     gnumake
+    cmake
+    ninja
+
     pkg-config
     autoconf
     automake
@@ -119,42 +168,62 @@ in
     gnum4
     gnupatch
     nasm
+
+    # native dev libs
+    glibc.dev
+    libffi
+    zlib
+    libxml2
+    ncurses
+
+
+    # js / ts
     nodejs
     pnpm
     deno
     typescript
     tailwindcss_4
+
+    # python
     (python3.withPackages (ps: [
       ps.matplotlib
       ps.pip
     ]))
+
+    # rust
     rustup
     rust-script
     trunk
+
+    # haskell
     ghc
     cabal-install
     haskell-language-server
     haskellPackages.hoogle
 
-    # document stuff
+    # docs
     (texlive.withPackages (ps: [
       ps.scheme-basic
       ps.collection-binextra
     ]))
+
     tectonic
     charis
     tex-fmt
     bdf2psf
-    (zathura.override { plugins = [ zathuraPkgs.zathura_pdf_poppler ]; })
 
-    # media stuff
+    (zathura.override {
+      plugins = [ zathuraPkgs.zathura_pdf_poppler ];
+    })
+
+    # media
     gimp
     inkscape
     musescore
     vlc
     spotify-player
 
-    # game stuff
+    # games
     atlauncher
     openrct2
     protonup-qt

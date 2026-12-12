@@ -9,6 +9,10 @@ zstyle :compinstall filename '/home/arichter/.zshrc'
 autoload -Uz compinit
 compinit
 
+if [[ -f "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh" ]]; then
+  source "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
+fi
+
 [ -f "/home/arichter/.ghcup/env" ] && . "/home/arichter/.ghcup/env" # ghcup-env
 
 eval "$(pay-respects zsh --alias fuck)"
@@ -20,6 +24,8 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
+export PATH="$HOME/.cargo/bin:$PATH"
 
 function preexec() {
   timer=$SECONDS
@@ -74,7 +80,7 @@ mkcd() {
 
 mkcp() {
 	if [[ $# -lt 1 ]]; then
-		echo "Usage: mkcp <directory_name> [gcc_flags]"
+		echo "Usage: mkcp <directory_name> [cc_flags]"
 		return 1
 	fi
 	mkcd "$1" || return 1
@@ -82,7 +88,7 @@ mkcp() {
 	mkdir include
 	mkdir src
 	cat > build.sh << EOF
-gcc -I include -o main src/*.c -o main -Wall -Werror $@
+cc -I include -o main src/*.c -o main -Wall -Werror -Wextra -Wpedantic -std=c23 $@
 ./main
 EOF
 	chmod +x build.sh
@@ -95,7 +101,7 @@ int main(void) {
 EOF
 }
 
-if [[ "$(tty)" == "/dev/tty1" && -z "$NIXOS_TEST_VM" ]]; then
+if [[ "$(tty)" == "/dev/tty1" ]]; then
     exec start-hyprland &>/dev/null
 fi
 
