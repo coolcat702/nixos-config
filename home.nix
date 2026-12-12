@@ -175,6 +175,7 @@ in
     zlib
     libxml2
     ncurses
+    raylib
 
 
     # js / ts
@@ -224,7 +225,7 @@ in
     spotify-player
 
     # games
-    atlauncher
+    (callPackage ./pkgs/atlauncher/package.nix { })
     openrct2
     protonup-qt
     wineWow64Packages.stable
