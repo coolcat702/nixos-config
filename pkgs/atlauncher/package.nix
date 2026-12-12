@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://atlauncher.com/download/jar";
-    hash = lib.fakeHash;
+    hash = "sha256-GbnY2qI2dbKwWPd3uO5opBR40nmn4svMAViA7KKUn+A=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
