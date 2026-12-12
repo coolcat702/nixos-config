@@ -19,8 +19,7 @@
 
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-    open = false;
+    open = true;
     modesetting.enable = true;
     powerManagement.enable = true; # suspend, resume and hibernate services
 
