@@ -30,6 +30,7 @@ stdenvNoCC.mkDerivation {
       --run "mkdir -p \$HOME/.local/share/ATLauncher" \
       --run "cp $out/share/atlauncher/ATLauncher.jar \$HOME/.local/share/ATLauncher/ATLauncher.jar" \
       --run "cd \$HOME/.local/share/ATLauncher" \
+      --add-flags "-Dsun.java2d.uiScale=2" \
       --add-flags "-jar \$HOME/.local/share/ATLauncher/ATLauncher.jar"
 
     runHook postInstall
